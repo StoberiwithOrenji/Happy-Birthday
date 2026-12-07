@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 18th Birthday Mae! 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffe0ed, #ffc1d9, #fff0f5);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    color: #a83d69;
+}
+
+/* Floating decorations */
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    animation: floatUp 8s linear infinite;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 0.7; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Main screen */
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.subtitle {
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: #c45b83;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    color: #d94f88;
+    text-shadow: 3px 3px 0 white;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(35px, 6vw, 55px);
+    color: #b83f70;
+    margin-bottom: 15px;
+}
+
+.instruction {
+    font-size: 14px;
+    color: #a34d70;
+    margin-bottom: 35px;
+}
+
+/* Envelope */
+.envelope-wrapper {
+    position: relative;
+    width: 250px;
+    height: 175px;
+    cursor: pointer;
+    margin: 20px auto 35px;
+    transition: transform 0.3s ease;
+    perspective: 1000px;
+}
+
+.envelope-wrapper:hover {
+    transform: translateY(-8px);
+}
+
+.envelope {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #f48fb1;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(180, 66, 112, 0.25);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-left: 125px solid transparent;
+    border-right: 125px solid transparent;
+    border-bottom: 105px solid #ec6d9e;
+    z-index: 3;
+    border-radius: 5px;
+}
+
+.envelope::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-left: 125px solid transparent;
+    border-right: 125px solid transparent;
+    border-top: 100px solid #ffb6ce;
+    transform-origin: top;
+    transition: transform 0.6s ease;
+    z-index: 4;
+}
+
+.heart-seal {
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 38px;
+    z-index: 5;
+}
+
+.envelope-wrapper.open .envelope::after {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 150px;
+    background: #fffafa;
+    top: 10px;
+    left: 5%;
+    border-radius: 5px;
+    transition: transform 0.8s ease;
+    z-index: 2;
+}
+
+.envelope-wrapper.open .letter {
+    transform: translateY(-115px);
+}
+
+.click-text {
+    color: #c44c7c;
+    font-size: 13px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: 0.5; }
+}
+
+/* Birthday letter */
+.message-container {
+    display: none;
+    width: 100%;
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 35px 25px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 3px solid #ffc0d6;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(190, 76, 119, 0.18);
+    animation: appear 1s ease;
+    text-align: left;
+}
+
+.message-container.show {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-title {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    color: #d94f88;
+    margin-bottom: 25px;
+}
+
+.message-container p {
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 18px;
+    color: #78465a;
+    text-align: justify;
+}
+
+.signature {
+    text-align: center !important;
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px !important;
+    color: #d94f88 !important;
+    margin-top: 30px;
+}
+
+.close-note {
+    text-align: center;
+    font-size: 12px;
+    color: #c45b83;
+    margin-top: 20px;
+}
+
+button {
+    display: block;
+    margin: 30px auto 0;
+    padding: 12px 30px;
+    background: #e96d9c;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ce4e82;
+    transform: scale(1.05);
+}
+
+.footer {
+    margin-top: 40px;
+    font-size: 12px;
+    color: #bb6687;
+}
+
+@media(max-width: 500px) {
+    .message-container {
+        padding: 25px 18px;
+    }
+
+    .message-container p {
+        font-size: 13px;
+    }
+
+    .envelope-wrapper {
+        transform: scale(0.9);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+
+    <p class="subtitle">A LITTLE SURPRISE FOR YOU ♡</p>
+
+    <h1>HAPPY BIRTHDAY!</h1>
+
+    <div class="name">Sweet Eighteen! 🎀</div>
+
+    <p class="instruction">
+        I have something special to tell you...
+    </p>
+
+    <div class="envelope-wrapper" id="envelope"
+         onclick="openLetter()">
+
+        <div class="envelope">
+            <div class="letter"></div>
+            <div class="heart-seal">💗</div>
+        </div>
+
+    </div>
+
+    <p class="click-text" id="clickText">
+        ♡ CLICK THE ENVELOPE TO OPEN YOUR LETTER ♡
+    </p>
+
+    <div class="footer">
+        Made with love, just for you. 💌
+    </div>
+
+    <div class="message-container" id="message">
+
+        <h2 class="message-title">
+            A Little Birthday Letter ♡
+        </h2>
+
+        <p>
+            (Belated HBD message na this)
+        </p>
+
+        <p>
+            Happy 18th birthday MAE, once again!!!
+            Again, I'm so sorry I couldn't come up with a good
+            and long message/speech for you during your debut HUHUHUHU.
+            I really had a lot of things to say to you but my social
+            anxiety just took over my entire body (na overch sa
+            social anxiety ang eabab na e2) HAHAHA, so I just want
+            you to know that though I didn't really express all of
+            it pag debu nimo dae, I really want you to feel how
+            special and appreciated you are.
+        </p>
+
+        <p>
+            I hope nga that day you're having an amazing, happy,
+            and a very unforgettable birthday, because you really
+            deserve all the good things this world can offer.
+            Thank you for being a kind, genuine, and beautiful soul
+            both inside and out.
+        </p>
+
+        <p>
+            As you step into another chapter of your life, I wish
+            you good health, happiness, and for you to succeed in
+            everything you do. I also hope that you can do all the
+            things you want to achieve. I hope that this new journey
+            of yours would give you lots of opportunities, memories,
+            good people, blessings, and a lot more reasons to smile.
+        </p>
+
+        <p>
+            And kuan, yrros kaayo katong time na when you message me
+            in Messenger (like when you need my help in some subjects,
+            or for your research or other school stuff) and I don't
+            reply or I reply late, PLEASE DON'T THINK THAT I'M
+            IGNORING YOU HAHAHA overch. It's just that sometimes I'm
+            busy, I don't always go on Messenger, or sometimes my
+            phone is on DND so I see your messages late. But you
+            don't have to hesitate to message me if you need something
+            because I'll always do my best to help you whenever I can.
+        </p>
+
+        <p>
+            Once again, happy 18th birthday! Enjoy your day! MWAHHH!
+        </p>
+
+        <p class="signature">
+            With lots of love, MWAHH! 💗
+        </p>
+
+        <p class="close-note">
+            ♡ YOU DESERVE ALL THE HAPPINESS IN THE WORLD ♡
+        </p>
+
+        <button onclick="closeLetter()">
+            Close Letter 💌
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+// Open envelope and reveal birthday message
+function openLetter() {
+
+    const envelope = document.getElementById("envelope");
+    const message = document.getElementById("message");
+    const clickText = document.getElementById("clickText");
+
+    if (envelope.classList.contains("open")) return;
+
+    envelope.classList.add("open");
+
+    clickText.style.display = "none";
+
+    setTimeout(() => {
+        message.classList.add("show");
+
+        message.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }, 900);
+}
+
+// Close the birthday letter
+function closeLetter() {
+
+    const envelope = document.getElementById("envelope");
+    const message = document.getElementById("message");
+    const clickText = document.getElementById("clickText");
+
+    message.classList.remove("show");
+    envelope.classList.remove("open");
+
+    clickText.style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// Floating hearts animation
+const hearts = ["💗", "💕", "💖", "🌸", "🎀", "✨"];
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+}
+
+setInterval(createHeart, 600);
+
+</script>
+
+</body>
+</html>
